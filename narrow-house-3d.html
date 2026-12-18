@@ -59,7 +59,7 @@
 
   #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;
            font-size:14px;background:#0e1622;z-index:5}
-  #err{max-width:420px;text-align:center;line-height:1.5}
+  #err{max-width:420px;text-align:center;line-height:1.5;padding:0 16px}
 </style>
 </head>
 <body>
@@ -132,8 +132,15 @@ try {
   run();
   document.getElementById('loading').style.display = 'none';
 } catch (e) {
+  // WebGL is off (e.g. iPhone Lockdown Mode, old GPU): show a still of the model and how to enable 3D
+  const why = String(e.message || e).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
   document.getElementById('err').innerHTML =
-    'Could not initialise WebGL / Three.js.<br><br><small>' + String(e.message || e) + '</small>';
+    '<img src="preview.png" alt="Still image of the 3D house model" style="width:100%;border-radius:10px;margin-bottom:14px">' +
+    '<b>The interactive 3D view cannot run in this browser.</b><br><br>' +
+    '<small>iPhone with <b>Lockdown Mode</b>: in Safari tap <b>aA</b> → <b>Website Settings</b> → turn off ' +
+    '<b>Lockdown Mode</b> for this site, then reload.<br>Other devices: try Chrome, or turn on hardware acceleration.</small><br><br>' +
+    '<a href="index.html" style="color:inherit">See the 2D plans →</a>' +
+    '<br><br><small style="opacity:.55">(' + why + ')</small>';
   console.error(e);
 }
 };
