@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrow House · 6 × 60 m · Front Stair</title>
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--line:#d1d5db;--bg:#f4f2ee;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-bottom:20px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #9993}
+  .plans{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .floor{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .floor h3{margin:0 0 2px;font-size:16px}
+  .floor .cap{color:var(--muted);font-size:12px;margin-bottom:8px}
+  svg{display:block;width:310px;height:auto}
+  .wall{stroke:#222;stroke-width:3;fill:none}
+  .party{fill:#4b5563}
+  .thin{stroke:#333;stroke-width:1.2;fill:none}
+  .tread{stroke:#374151;stroke-width:1.2;fill:none}
+  .rail{stroke:#b45309;stroke-width:1.6;fill:none}
+  .door{stroke:#9ca3af;stroke-width:1.1;fill:none}
+  .win{stroke:#2563eb;stroke-width:2.4;fill:none}
+  .winbg{fill:#fff;stroke:#2563eb;stroke-width:1}
+  .furn{fill:#e5e7eb;stroke:#6b7280;stroke-width:1}
+  .furn2{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1}
+  .soft{fill:#dbeafe;stroke:#3b82f6;stroke-width:1}
+  .gallery{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1}
+  .green{fill:#d1fae5}.court{fill:#fff7ed}.void{fill:#fef3c7}.water{fill:#bfdbfe}
+  .rlabel{font:600 8.5px "Segoe UI";fill:#374151;text-anchor:middle}
+  .dlabel{font:7px "Segoe UI";fill:#9ca3af;text-anchor:middle}
+  .code{font:700 7px "Segoe UI";fill:#1d4ed8;text-anchor:middle}
+  .codeD{font:700 7px "Segoe UI";fill:#b45309;text-anchor:middle}
+  .tag{font:700 8px "Segoe UI";fill:#e5e7eb;text-anchor:middle;letter-spacing:.5px}
+  .gtag{font:700 7px "Segoe UI";fill:#94a3b8;text-anchor:middle;letter-spacing:.5px}
+  .tree{fill:#86efac;stroke:#16a34a;stroke-width:.8}
+  .up{font:800 8.5px "Segoe UI";fill:#b45309;text-anchor:middle}
+  .compass{font:700 9px "Segoe UI";fill:#6b7280;text-anchor:middle}
+  h2.section{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .sched{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .sched th,.sched td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .sched th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .sched tr:last-child td{border-bottom:none}
+  .two{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px}.two>div{flex:1;min-width:300px}
+  footer{margin-top:26px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padding-top:12px}
+  @media print{body{background:#fff}.floor{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Narrow (Tube) House — 6 × 60 m · front staircase</h1>
+  <div class="sub">Both long sides blind party walls · stair now at the front entry · North at top</div>
+
+  <div class="legend">
+    <span><i class="sw" style="background:#4b5563"></i>Party wall</span>
+    <span><i class="sw" style="background:#dbeafe;border-color:#3b82f6"></i>Bed / sofa</span>
+    <span><i class="sw" style="background:#e5e7eb"></i>Fixtures</span>
+    <span><i class="sw" style="background:#fff7ed;border-color:#f59e0b"></i>Courtyard</span>
+    <span><i class="sw" style="background:#fef3c7;border-color:#f59e0b"></i>Void</span>
+    <span><i class="sw" style="background:#f1f5f9;border-color:#cbd5e1"></i>Gallery</span>
+    <span><i class="sw" style="background:#2563eb"></i>Window</span>
+    <span><i class="sw" style="background:#b45309"></i>Stair / rail</span>
+  </div>
+
+  <div class="plans">
+
+    <!-- ===================== GROUND FLOOR ===================== -->
+    <div class="floor">
+      <h3>Ground Floor</h3>
+      <div class="cap">Stair at the front entry · living · courts · kitchen · guest bed</div>
+      <svg viewBox="0 0 150 796" xmlns="http://www.w3.org/2000/svg">
+        <!-- front yard: 8 m from the road (y 10-154) -->
+        <rect class="green" x="20" y="10" width="108" height="136"/>
+        <rect x="28" y="24" width="40" height="82" rx="6" fill="none" stroke="#475569" stroke-dasharray="4 3"/>
+        <text class="dlabel" x="48" y="68">CAR</text>
+        <circle class="tree" cx="108" cy="34" r="9"/><circle class="tree" cx="108" cy="88" r="9"/>
+        <text class="rlabel" x="74" y="128">FRONT YARD · 8 m</text>
+        <g transform="translate(0,76)">
+
+        <!-- envelope + party walls -->
+        <rect class="wall" x="20" y="78" width="108" height="513"/>
+        <rect class="party" x="20" y="78" width="6" height="513"/>
+        <rect class="party" x="122" y="78" width="6" height="513"/>
+        <text class="tag" x="23" y="340" transform="rotate(90 23 340)">PARTY WALL</text>
+        <text class="tag" x="125" y="340" transform="rotate(90 125 340)">PARTY WALL</text>
+
+        <!-- VERANDA (78-105) open to garden -->
+        <text class="rlabel" x="74" y="94">SHADED VERANDA</text>
+        <!-- main door D1 into hall at y105 -->
+        <line class="wall" x1="26" y1="105" x2="84" y2="105"/>
+        <line class="wall" x1="108" y1="105" x2="122" y2="105"/>
+        <path class="door" d="M84 105 A24 24 0 0 1 108 129"/>
+        <line class="door" x1="84" y1="105" x2="108" y2="105"/>
+        <text class="codeD" x="96" y="117">D1 1.2m</text>
+
+        <!-- STAIR HALL (105-159) -->
+        <!-- foyer + pooja east -->
+        <text class="rlabel" x="98" y="140">FOYER</text>
+        <rect class="furn" x="104" y="107" width="16" height="18"/><text class="dlabel" x="112" y="120">pooja</text>
+        <!-- === DOG-LEG STAIR at FRONT === -->
+        <rect class="gallery" x="28" y="107" width="44" height="50"/>
+        <line class="wall" x1="50" y1="108" x2="50" y2="150"/><!-- central stringer -->
+        <!-- flight 1: west side, going down/south (you ascend) -->
+        <g class="tread">
+          <line x1="30" y1="112" x2="49" y2="112"/><line x1="30" y1="117" x2="49" y2="117"/>
+          <line x1="30" y1="122" x2="49" y2="122"/><line x1="30" y1="127" x2="49" y2="127"/>
+          <line x1="30" y1="132" x2="49" y2="132"/><line x1="30" y1="137" x2="49" y2="137"/>
+          <line x1="30" y1="142" x2="49" y2="142"/><line x1="30" y1="147" x2="49" y2="147"/>
+        </g>
+        <!-- mid landing (south) -->
+        <rect class="furn2" x="30" y="150" width="40" height="7"/>
+        <!-- flight 2: east side, going up/north -->
+        <g class="tread">
+          <line x1="51" y1="112" x2="70" y2="112"/><line x1="51" y1="117" x2="70" y2="117"/>
+          <line x1="51" y1="122" x2="70" y2="122"/><line x1="51" y1="127" x2="70" y2="127"/>
+          <line x1="51" y1="132" x2="70" y2="132"/><line x1="51" y1="137" x2="70" y2="137"/>
+          <line x1="51" y1="142" x2="70" y2="142"/><line x1="51" y1="147" x2="70" y2="147"/>
+        </g>
+        <!-- up arrow: enter front, ascend -->
+        <line class="rail" x1="40" y1="150" x2="40" y2="112"/>
+        <polygon points="40,110 37,117 43,117" fill="#b45309"/>
+        <line class="rail" x1="60" y1="112" x2="60" y2="150"/>
+        <text class="up" x="40" y="164">UP</text>
+        <text class="dlabel" x="52" y="103">STAIR &middot; 1.0 m &middot; 16R &middot; arrives 1st flr at front</text>
+
+        <!-- partitions -->
+        <g class="wall">
+          <line x1="26" y1="159" x2="122" y2="159"/>
+          <line x1="26" y1="240" x2="122" y2="240"/>
+          <line x1="26" y1="294" x2="122" y2="294"/>
+          <line x1="26" y1="366" x2="122" y2="366"/>
+          <line x1="26" y1="429" x2="122" y2="429"/>
+          <line x1="26" y1="492" x2="122" y2="492"/>
+          <line x1="26" y1="564" x2="122" y2="564"/>
+        </g>
+
+        <!-- LIVING (159-240) -->
+        <text class="rlabel" x="74" y="178">FORMAL LIVING</text>
+        <rect class="soft" x="30" y="168" width="12" height="52" rx="3"/>
+        <rect class="soft" x="42" y="208" width="58" height="12" rx="3"/>
+        <rect class="furn2" x="58" y="184" width="30" height="14" rx="2"/>
+        <rect class="furn" x="104" y="170" width="14" height="40"/><text class="dlabel" x="111" y="192" transform="rotate(90 111 192)">media</text>
+
+        <!-- COURT 1 (240-294) with French doors + windows -->
+        <rect class="court" x="26" y="240" width="96" height="54"/>
+        <rect class="furn2" x="38" y="257" width="22" height="20" rx="3"/><ellipse class="water" cx="96" cy="267" rx="18" ry="9"/>
+        <text class="rlabel" x="80" y="266" fill="#b45309">COURTYARD 1</text>
+        <text class="dlabel" x="80" y="278">covered · terrace above</text>
+        <!-- living -> court : sliding W-D5 -->
+        <rect class="winbg" x="52" y="237" width="44" height="6"/><line class="win" x1="52" y1="240" x2="96" y2="240"/>
+        <text class="code" x="74" y="235">W-D5 1.8m sliding</text>
+        <!-- court -> dining : sliding -->
+        <rect class="winbg" x="52" y="291" width="44" height="6"/><line class="win" x1="52" y1="294" x2="96" y2="294"/>
+
+        <!-- DINING (294-366) -->
+        <text class="rlabel" x="74" y="312">DINING</text>
+        <rect class="furn2" x="54" y="316" width="52" height="40" rx="4"/>
+        <circle class="furn" cx="48" cy="326" r="5"/><circle class="furn" cx="48" cy="346" r="5"/>
+        <circle class="furn" cx="112" cy="326" r="5"/><circle class="furn" cx="112" cy="346" r="5"/>
+        <circle class="furn" cx="72" cy="312" r="5"/><circle class="furn" cx="94" cy="312" r="5"/>
+        <circle class="furn" cx="72" cy="360" r="5"/><circle class="furn" cx="94" cy="360" r="5"/>
+
+        <!-- KITCHEN (366-429) -->
+        <text class="rlabel" x="74" y="384">KITCHEN + UTILITY</text>
+        <rect class="furn" x="26" y="370" width="14" height="54"/>
+        <rect class="furn" x="26" y="370" width="96" height="10"/>
+        <circle class="furn2" cx="33" cy="402" r="5"/>
+        <rect class="furn2" x="50" y="371" width="16" height="8"/><line class="thin" x1="53" y1="371" x2="53" y2="379"/><line class="thin" x1="63" y1="371" x2="63" y2="379"/>
+        <rect class="furn" x="104" y="370" width="14" height="16"/><text class="dlabel" x="111" y="382" transform="rotate(90 111 382)">fridge</text>
+        <!-- kitchen -> court2 window W3 -->
+        <rect class="winbg" x="66" y="426" width="26" height="6"/><line class="win" x1="66" y1="429" x2="92" y2="429"/>
+        <text class="code" x="79" y="425">W3 1.2×1.2</text>
+
+        <!-- COURT 2 (429-492) stack vent -->
+        <rect class="court" x="26" y="429" width="96" height="63"/>
+        <circle class="tree" cx="52" cy="460" r="11"/>
+        <text class="rlabel" x="84" y="463" fill="#b45309">COURTYARD 2</text>
+        <text class="tag" x="112" y="460" fill="#b45309" transform="rotate(90 112 460)">STACK-VENT</text>
+
+        <!-- GUEST BEDROOM (492-564) -->
+        <text class="rlabel" x="80" y="508">GUEST / ELDER BEDROOM</text>
+        <!-- guest window to court2 (north) W1 -->
+        <rect class="winbg" x="58" y="489" width="28" height="6"/><line class="win" x1="58" y1="492" x2="86" y2="492"/>
+        <text class="code" x="72" y="486">W1 1.5×1.5</text>
+        <path class="door" d="M96 492 A14 14 0 0 1 110 506"/><text class="codeD" x="103" y="502">D2 0.9</text>
+        <!-- bath SW -->
+        <rect class="wall" x="26" y="532" width="38" height="32"/>
+        <ellipse class="furn2" cx="35" cy="552" rx="6" ry="8"/><circle class="furn2" cx="55" cy="540" r="5"/><text class="dlabel" x="46" y="548">bath</text>
+        <rect class="furn" x="70" y="498" width="48" height="10"/><!-- wardrobe -->
+        <rect class="soft" x="76" y="518" width="44" height="40" rx="3"/><rect class="furn2" x="76" y="518" width="44" height="9"/>
+        <!-- guest -> rear garden sliding D5 -->
+        <rect class="winbg" x="40" y="561" width="50" height="6"/><line class="win" x1="40" y1="564" x2="90" y2="564"/>
+        <text class="code" x="65" y="560">W-D5 1.8m</text>
+
+        <!-- REAR VERANDA (564-591) -->
+        <text class="rlabel" x="74" y="580">REAR VERANDA</text>
+
+        <!-- REAR GARDEN -->
+        <rect class="green" x="20" y="591" width="108" height="119"/>
+        <circle class="tree" cx="44" cy="640" r="15"/><circle class="tree" cx="104" cy="662" r="18"/><circle class="tree" cx="74" cy="620" r="11"/>
+        <text class="rlabel" x="74" y="702" fill="#166534">REAR GARDEN (~22 m)</text>
+        </g>
+        <text class="compass" x="138" y="20">N ↑</text>
+      </svg>
+    </div>
+
+    <!-- ===================== UPPER FLOOR ===================== -->
+    <div class="floor">
+      <h3>First Floor</h3>
+      <div class="cap">Front ~12.7 m open terrace · stair lobby · bed 2 · master · lounge</div>
+      <svg viewBox="0 0 150 796" xmlns="http://www.w3.org/2000/svg">
+        <rect class="green" x="20" y="10" width="108" height="136" opacity=".35"/>
+        <text class="rlabel" x="74" y="80" fill="#166534">front yard below · 8 m</text>
+        <g transform="translate(0,76)">
+        <rect class="wall" x="20" y="78" width="108" height="513"/>
+        <rect class="party" x="20" y="78" width="6" height="513"/>
+        <rect class="party" x="122" y="78" width="6" height="513"/>
+        <text class="tag" x="23" y="340" transform="rotate(90 23 340)">PARTY WALL</text>
+        <text class="tag" x="125" y="340" transform="rotate(90 125 340)">PARTY WALL</text>
+
+        <!-- FRONT TERRACE (78-294) over veranda, foyer, living and covered Court 1; party walls = 1 m parapets here -->
+        <rect class="green" x="26" y="78" width="96" height="216" opacity=".6"/>
+        <text class="rlabel" x="74" y="215" fill="#166534">FRONT TERRACE</text>
+        <text class="dlabel" x="74" y="228">~12.7 m · over veranda, foyer,</text>
+        <text class="dlabel" x="74" y="238">living &amp; covered court 1</text>
+
+        <!-- COVERED STAIR LOBBY (100-161), door onto the terrace -->
+        <rect x="26" y="100" width="50" height="61" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <path class="door" d="M76 128 A14 14 0 0 1 90 142"/><text class="codeD" x="88" y="126">D3</text>
+        <text class="dlabel" x="51" y="172">covered stair lobby</text>
+        <rect class="gallery" x="28" y="107" width="44" height="50"/>
+        <g class="tread">
+          <line x1="51" y1="112" x2="70" y2="112"/><line x1="51" y1="118" x2="70" y2="118"/>
+          <line x1="51" y1="124" x2="70" y2="124"/><line x1="51" y1="130" x2="70" y2="130"/>
+          <line x1="51" y1="136" x2="70" y2="136"/><line x1="51" y1="142" x2="70" y2="142"/>
+          <line x1="51" y1="148" x2="70" y2="148"/>
+        </g>
+        <line class="rail" x1="50" y1="108" x2="50" y2="152"/>
+        <polygon points="60,150 57,143 63,143" fill="#b45309"/>
+        <text class="up" x="38" y="156">DN</text>
+
+        <g class="wall">
+          <line x1="26" y1="294" x2="122" y2="294"/>
+          <line x1="26" y1="366" x2="122" y2="366"/>
+          <line x1="26" y1="429" x2="122" y2="429"/>
+          <line x1="26" y1="492" x2="122" y2="492"/>
+          <line x1="26" y1="564" x2="122" y2="564"/>
+        </g>
+
+        <!-- GALLERY down west (294-492): terrace -> rooms -->
+        <rect class="gallery" x="26" y="294" width="20" height="198"/>
+        <text class="gtag" x="36" y="390" transform="rotate(90 36 390)">GALLERY / BRIDGE</text>
+
+
+        <!-- VOID 1 (240-294) -->
+
+        
+
+        <!-- BEDROOM 2 (294-366) -->
+        <text class="rlabel" x="84" y="316">BEDROOM 2</text>
+        <path class="door" d="M46 312 A14 14 0 0 1 60 326"/><text class="codeD" x="55" y="334">D2</text>
+        <rect class="soft" x="66" y="322" width="44" height="34" rx="3"/><rect class="furn2" x="66" y="322" width="44" height="8"/>
+        <rect class="winbg" x="70" y="291" width="28" height="6"/><line class="win" x1="70" y1="294" x2="98" y2="294"/>
+        <text class="code" x="84" y="289">W1 1.5×1.5</text>
+
+        <!-- BEDROOM 3 (366-429) with ensuite -->
+        <text class="rlabel" x="84" y="386">MASTER BEDROOM</text>
+        <path class="door" d="M46 384 A14 14 0 0 1 60 398"/><text class="codeD" x="55" y="406">D2</text>
+        <rect class="wall" x="98" y="370" width="20" height="30"/><ellipse class="furn2" cx="108" cy="388" rx="5" ry="7"/><text class="dlabel" x="108" y="398">bath</text>
+        <rect class="soft" x="60" y="400" width="40" height="24" rx="3"/><rect class="furn2" x="60" y="400" width="40" height="7"/>
+        <rect class="winbg" x="66" y="426" width="28" height="6"/><line class="win" x1="66" y1="429" x2="94" y2="429"/>
+        <text class="code" x="80" y="425">W1 1.5×1.5</text>
+
+        <!-- VOID 2 (429-492) -->
+        <rect class="void" x="46" y="429" width="76" height="63"/>
+        <line class="thin" x1="46" y1="429" x2="122" y2="492" stroke="#f59e0b"/><line class="thin" x1="46" y1="492" x2="122" y2="429" stroke="#f59e0b"/>
+        <text class="rlabel" x="84" y="463" fill="#b45309">VOID · COURT 2</text>
+        <!-- side walkway beside Court 2 (west), railed on the void side -->
+        <line class="rail" x1="46" y1="429" x2="46" y2="492"/>
+        <text class="gtag" x="36" y="461" transform="rotate(90 36 461)">WALKWAY</text>
+
+        <!-- LOUNGE (492-564) -->
+        <text class="rlabel" x="74" y="510">FAMILY LOUNGE / STUDY</text>
+        <rect class="winbg" x="58" y="489" width="28" height="6"/><line class="win" x1="58" y1="492" x2="86" y2="492"/><text class="code" x="72" y="486">W1 1.5×1.5</text>
+        <rect class="soft" x="34" y="520" width="52" height="16" rx="3"/>
+        <rect class="furn2" x="96" y="518" width="30" height="22" rx="2"/><text class="dlabel" x="111" y="532">desk</text>
+        <rect class="winbg" x="40" y="561" width="50" height="6"/><line class="win" x1="40" y1="564" x2="90" y2="564"/><text class="code" x="65" y="560">W-D5 1.8m</text>
+
+        <!-- TERRACE -->
+        <rect class="green" x="26" y="564" width="96" height="27" opacity=".6"/>
+        <text class="rlabel" x="74" y="580" fill="#166534">REAR TERRACE</text>
+        <rect class="green" x="20" y="591" width="108" height="119" opacity=".35"/>
+        <text class="rlabel" x="74" y="655" fill="#166534">open to garden below</text>
+        </g>
+        <text class="compass" x="138" y="20">N ↑</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="section">Door &amp; Window Schedule</h2>
+  <div class="two">
+    <div>
+      <table class="sched">
+        <tr><th>Door</th><th>Size (W × H)</th><th>Where</th></tr>
+        <tr><td>D1 · main</td><td>1.20 × 2.10 m (double)</td><td>Front entrance → foyer</td></tr>
+        <tr><td>D2 · room</td><td>0.90 × 2.10 m</td><td>Bedrooms, lounge (off gallery)</td></tr>
+        <tr><td>D3 · bath</td><td>0.75 × 2.10 m</td><td>All bathrooms</td></tr>
+        <tr><td>D5 · sliding</td><td>1.80 × 2.10 m</td><td>Courts, garden, terrace (French)</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="sched">
+        <tr><th>Window</th><th>Size (W × H) · sill</th><th>Where</th></tr>
+        <tr><td>W1 · room</td><td>1.50 × 1.50 m · sill 0.90</td><td>Bedrooms → courtyards</td></tr>
+        <tr><td>W2 · front</td><td>1.20 × 1.50 m · sill 0.90</td><td>Master / upper hall (north)</td></tr>
+        <tr><td>W3 · kitchen</td><td>1.20 × 1.20 m · sill 1.05</td><td>Kitchen → court 2</td></tr>
+        <tr><td>W4 · ventilator</td><td>0.60 × 0.45 m · high</td><td>Over doors / above courts</td></tr>
+        <tr><td>W5 · bath</td><td>0.60 × 0.60 m · high</td><td>Baths → light shaft</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    Staircase now at the front: enter through D1, climb immediately, and arrive on the first floor at the front. Dog-leg (switchback) type, <b>1.0 m</b> wide flights, <b>16 risers × 0.19 m</b>, tread 0.25 m, mid-landing 1.0 m. Upstairs a slim gallery bridges the two court voids to reach the rear bedrooms &amp; lounge. Schematic only — confirm sizes against local bylaws before construction.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrow House · Structure &amp; Services</title>
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--line:#d1d5db;--bg:#f4f2ee;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .plans{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .floor{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .floor h3{margin:0 0 2px;font-size:16px}
+  .floor .cap{color:var(--muted);font-size:12px;margin-bottom:8px}
+  svg{display:block;width:320px;height:auto}
+  .wall{stroke:#222;stroke-width:2.4;fill:none}
+  .party{fill:#e5e7eb;stroke:#9ca3af;stroke-width:1}
+  .col{fill:#111;stroke:#111}
+  .colc{fill:#f59e0b;stroke:#b45309;stroke-width:1}
+  .beam{stroke:#9ca3af;stroke-width:1;stroke-dasharray:2 3;fill:none}
+  .court{fill:#fff7ed;stroke:#f59e0b;stroke-width:1}
+  .green{fill:#d1fae5}
+  .rlabel{font:600 8px "Segoe UI";fill:#374151;text-anchor:middle}
+  .dlabel{font:7px "Segoe UI";fill:#6b7280;text-anchor:middle}
+  .elec{stroke:#dc2626;stroke-width:1.6;stroke-dasharray:5 3;fill:none}
+  .water{stroke:#2563eb;stroke-width:1.6;fill:none}
+  .soil{stroke:#92400e;stroke-width:2.4;fill:none}
+  .rain{stroke:#0ea5e9;stroke-width:1.6;stroke-dasharray:1 3;fill:none}
+  .sym{fill:#fff;stroke:#374151;stroke-width:1}
+  .symtxt{font:700 6.5px "Segoe UI";fill:#111;text-anchor:middle}
+  .mh{fill:#fff;stroke:#92400e;stroke-width:1.4}
+  .compass{font:700 9px "Segoe UI";fill:#6b7280;text-anchor:middle}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .ln{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #9993}
+  h2.section{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h4{margin:0 0 6px;font-size:13.5px}
+  .card p{margin:0;font-size:12.5px;color:#374151}
+  footer{margin-top:24px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padding-top:12px}
+  @media print{body{background:#fff}.floor,.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Structure &amp; Services — 6 × 60 m tube house</h1>
+  <div class="sub">Ground floor · North at top · columns in the party walls, wet zone on the west, drainage to the rear garden</div>
+
+  <div class="plans">
+
+    <!-- =============== STRUCTURE =============== -->
+    <div class="floor">
+      <h3>1 · Columns &amp; beams (pillars)</h3>
+      <div class="cap">Two column lines in the party walls · 6 m beams span across · rooms stay column-free</div>
+      <svg viewBox="0 0 150 640" xmlns="http://www.w3.org/2000/svg">
+        <rect class="wall" x="20" y="60" width="108" height="520"/>
+        <rect class="party" x="20" y="60" width="6" height="520"/>
+        <rect class="party" x="122" y="60" width="6" height="520"/>
+        <text class="dlabel" x="16" y="320" transform="rotate(90 16 320)">party wall</text>
+        <text class="dlabel" x="132" y="320" transform="rotate(90 132 320)">party wall</text>
+
+        <!-- courts / voids -->
+        <rect class="court" x="26" y="220" width="96" height="50"/><text class="rlabel" x="74" y="248" fill="#b45309">COURT 1 (covered)</text>
+        <rect class="court" x="26" y="400" width="96" height="56"/><text class="rlabel" x="74" y="431" fill="#b45309">COURT 2 (void)</text>
+
+        <!-- beam span arrows (across 6 m) -->
+        <g class="beam">
+          <line x1="26" y1="140" x2="122" y2="140"/><line x1="26" y1="320" x2="122" y2="320"/>
+          <line x1="26" y1="500" x2="122" y2="500"/>
+        </g>
+        <text class="dlabel" x="74" y="137">beam spans 6 m →</text>
+
+        <!-- columns: two lines in party walls -->
+        <!-- y positions -->
+        <g>
+          <!-- west line x=23, east line x=125 -->
+          <!-- normal columns black -->
+          <rect class="col" x="20" y="60" width="6" height="7"/><rect class="col" x="122" y="60" width="6" height="7"/>
+          <rect class="col" x="20" y="100" width="6" height="7"/><rect class="col" x="122" y="100" width="6" height="7"/>
+          <rect class="col" x="20" y="155" width="6" height="7"/><rect class="col" x="122" y="155" width="6" height="7"/>
+          <!-- court1 corner columns (amber) -->
+          <rect class="colc" x="20" y="217" width="6" height="7"/><rect class="colc" x="122" y="217" width="6" height="7"/>
+          <rect class="colc" x="20" y="264" width="6" height="7"/><rect class="colc" x="122" y="264" width="6" height="7"/>
+          <rect class="col" x="20" y="320" width="6" height="7"/><rect class="col" x="122" y="320" width="6" height="7"/>
+          <rect class="col" x="20" y="360" width="6" height="7"/><rect class="col" x="122" y="360" width="6" height="7"/>
+          <!-- court2 corner columns -->
+          <rect class="colc" x="20" y="397" width="6" height="7"/><rect class="colc" x="122" y="397" width="6" height="7"/>
+          <rect class="colc" x="20" y="450" width="6" height="7"/><rect class="colc" x="122" y="450" width="6" height="7"/>
+          <rect class="col" x="20" y="505" width="6" height="7"/><rect class="col" x="122" y="505" width="6" height="7"/>
+          <rect class="col" x="20" y="550" width="6" height="7"/><rect class="col" x="122" y="550" width="6" height="7"/>
+          <rect class="col" x="20" y="573" width="6" height="7"/><rect class="col" x="122" y="573" width="6" height="7"/>
+        </g>
+        <!-- stair void columns (front) -->
+        <rect class="colc" x="45" y="90" width="7" height="7"/><rect class="colc" x="68" y="90" width="7" height="7"/>
+        <text class="dlabel" x="74" y="88">stair-void columns</text>
+
+        <text class="rlabel" x="74" y="115">FRONT (stair)</text>
+        <text class="rlabel" x="74" y="185">LIVING (clear span)</text>
+        <text class="rlabel" x="74" y="345">DINING / KITCHEN</text>
+        <text class="rlabel" x="74" y="535">GUEST BEDROOM</text>
+        <text class="compass" x="138" y="20" transform="translate(0,52)">N ↑</text>
+
+        <!-- legend inline -->
+        <rect class="col" x="30" y="600" width="7" height="7"/><text class="dlabel" x="72" y="606" text-anchor="start">column in party wall</text>
+        <rect class="colc" x="30" y="614" width="7" height="7"/><text class="dlabel" x="72" y="620" text-anchor="start">column at court/stair corner</text>
+      </svg>
+    </div>
+
+    <!-- =============== SERVICES =============== -->
+    <div class="floor">
+      <h3>2 · Electrical &amp; plumbing</h3>
+      <div class="cap">Power on the east, wet stack on the west, drains slope to rear septic</div>
+      <svg viewBox="0 0 150 640" xmlns="http://www.w3.org/2000/svg">
+        <rect class="wall" x="20" y="60" width="108" height="520"/>
+        <rect class="party" x="20" y="60" width="6" height="520" opacity=".6"/>
+        <rect class="party" x="122" y="60" width="6" height="520" opacity=".6"/>
+        <rect class="court" x="26" y="220" width="96" height="50" opacity=".6"/>
+        <rect class="court" x="26" y="400" width="96" height="56" opacity=".6"/>
+
+        <!-- front garden + street -->
+        <rect class="green" x="20" y="20" width="108" height="36"/>
+        <text class="dlabel" x="74" y="16">STREET ↑ · 8 m front yard (not to scale)</text>
+
+        <!-- ELECTRICAL (east, red) -->
+        <!-- meter at boundary -->
+        <rect class="sym" x="96" y="30" width="16" height="12"/><text class="symtxt" x="104" y="39">kWh</text>
+        <!-- main DB at entry -->
+        <rect class="sym" x="98" y="86" width="16" height="12"/><text class="symtxt" x="106" y="95">DB</text>
+        <!-- riser near stair -->
+        <circle class="sym" cx="60" cy="92" r="6" stroke="#dc2626"/><text class="symtxt" x="60" y="94" fill="#dc2626">▲</text>
+        <text class="dlabel" x="60" y="106" fill="#dc2626">riser ↑1F</text>
+        <!-- elec routes -->
+        <path class="elec" d="M104 42 L106 86"/>
+        <path class="elec" d="M106 98 L106 200 M106 300 L106 470 M106 470 L60 470"/>
+        <path class="elec" d="M100 92 L66 92"/>
+        <!-- earth pits -->
+        <circle class="sym" cx="34" cy="40" r="6" stroke="#dc2626"/><text class="symtxt" x="34" y="43">⏚</text>
+        <circle class="sym" cx="112" cy="560" r="6" stroke="#dc2626"/><text class="symtxt" x="112" y="563">⏚</text>
+        <text class="dlabel" x="112" y="545" fill="#dc2626">earth</text>
+
+        <!-- WATER SUPPLY (blue) -->
+        <rect class="sym" x="30" y="30" width="16" height="12" stroke="#2563eb"/><text class="symtxt" x="38" y="39" fill="#2563eb">SUMP</text>
+        <text class="dlabel" x="38" y="52" fill="#2563eb">+ pump → roof OHT</text>
+        <path class="water" d="M38 42 L38 92 L40 92"/>
+        <path class="water" d="M40 92 L40 540"/><!-- rising main / west feed down -->
+        <text class="dlabel" x="46" y="300" fill="#2563eb" transform="rotate(90 46 300)">water down-take (from OHT)</text>
+
+        <!-- WET STACK + SOIL (west, brown) -->
+        <rect x="26" y="60" width="8" height="520" fill="#92400e" opacity=".12"/>
+        <text class="dlabel" x="30" y="150" fill="#92400e" transform="rotate(90 30 150)">WET SHAFT (soil + waste + vent)</text>
+        <!-- kitchen -->
+        <rect class="sym" x="34" y="330" width="18" height="12" stroke="#92400e"/><text class="symtxt" x="43" y="339">KIT</text>
+        <!-- guest bath -->
+        <rect class="sym" x="34" y="520" width="18" height="12" stroke="#92400e"/><text class="symtxt" x="43" y="529">WC</text>
+        <!-- soil stack down west -->
+        <path class="soil" d="M30 100 L30 560"/>
+        <!-- branch drains to stack -->
+        <path class="soil" d="M43 342 L30 342 M43 532 L30 532"/>
+        <!-- vent up arrow -->
+        <line class="soil" x1="30" y1="100" x2="30" y2="72"/><polygon points="30,66 27,74 33,74" fill="#92400e"/>
+        <text class="dlabel" x="30" y="62" fill="#92400e">vent ↑roof</text>
+        <!-- manholes to rear -->
+        <circle class="mh" cx="30" cy="560" r="5"/><text class="symtxt" x="30" y="562" fill="#92400e">MH</text>
+        <path class="soil" d="M30 560 L74 590"/>
+        <circle class="mh" cx="74" cy="590" r="5"/><text class="symtxt" x="74" y="592" fill="#92400e">MH</text>
+
+        <!-- REAR GARDEN: septic + soak + RWH -->
+        <rect class="green" x="20" y="580" width="108" height="52"/>
+        <rect class="sym" x="55" y="600" width="30" height="16" stroke="#92400e"/><text class="symtxt" x="70" y="611">SEPTIC</text>
+        <path class="soil" d="M74 595 L70 600"/>
+        <circle class="sym" cx="102" cy="612" r="9" stroke="#92400e"/><text class="symtxt" x="102" y="614">SOAK</text>
+        <path class="soil" d="M85 610 L93 611"/>
+
+        <!-- RAINWATER (light blue dotted): courts + roof -> RWH -->
+        <circle class="sym" cx="74" cy="245" r="3" stroke="#0ea5e9"/><circle class="sym" cx="74" cy="428" r="3" stroke="#0ea5e9"/>
+        <path class="rain" d="M74 245 L88 245 L88 610 M74 428 L88 428"/>
+        <circle class="sym" cx="34" cy="612" r="9" stroke="#0ea5e9"/><text class="symtxt" x="34" y="614" fill="#0ea5e9">RWH</text>
+        <path class="rain" d="M88 610 L43 612"/>
+        <text class="dlabel" x="74" y="628">SEPTIC/SOAK &amp; RWH ≥ min. distance from house &amp; any borewell</text>
+
+        <text class="compass" x="138" y="72">N ↑</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i class="ln" style="border-color:#dc2626;border-top-style:dashed"></i>Electrical (east)</span>
+    <span><i class="ln" style="border-color:#2563eb"></i>Water supply</span>
+    <span><i class="ln" style="border-color:#92400e"></i>Soil / waste (west → rear)</span>
+    <span><i class="ln" style="border-color:#0ea5e9;border-top-style:dotted"></i>Rainwater → recharge</span>
+    <span><i class="dot" style="background:#111"></i>Column</span>
+    <span><i class="dot" style="background:#f59e0b"></i>Court/stair column</span>
+  </div>
+
+  <h2 class="section">Why it's placed this way</h2>
+  <div class="cards">
+    <div class="card"><h4>🏛️ Pillars in the party walls</h4><p>Two column lines hidden in the 6 m-apart party walls, at 3–4.5 m centres. Beams span the 6 m across, so no column ever lands in the middle of a room. Add columns only at the four corners of each court/void and the stair opening, where the slab is cut.</p></div>
+    <div class="card"><h4>⚡ Electricity on the east</h4><p>Meter at the front boundary → main DB at the entry → a riser next to the front stair feeds a first-floor sub-DB. Keep all power conduits on the east side, opposite the plumbing. Two earth pits (front + rear); leave a roof conduit for future solar.</p></div>
+    <div class="card"><h4>🚿 One wet stack on the west</h4><p>Kitchen and every bathroom sit against the west party wall so they stack vertically over one soil + waste + vent shaft. Short pipe runs, one vent through the roof, easy to maintain.</p></div>
+    <div class="card"><h4>🌱 Drain to the rear garden</h4><p>Horizontal drains fall at ~1:40 through inspection chambers (manholes) to a septic tank + soak pit in the rear garden — the natural low, open end of the plot, away from the house and any borewell.</p></div>
+    <div class="card"><h4>💧 Keep rainwater separate</h4><p>The open courts and roof drain through their own downpipes to a rainwater recharge pit — never mixed into the soil line. Court floors get a small drain each; the roof feeds the same pit or a storage tank.</p></div>
+    <div class="card"><h4>💦 Water supply overhead</h4><p>Underground sump at the front (street connection) + pump up to a roof tank above the west wet zone, then gravity down-takes. This keeps the tank over the plumbing wall for short, direct feeds.</p></div>
+  </div>
+
+  <footer>
+    Schematic coordination diagram — not structural/MEP construction drawings. Column sizes, beam depths, pipe diameters, septic capacity and setback distances must be sized by a structural engineer &amp; plumber to local norms and IS codes before building.
+  </footer>
+</div>
+</body>
+</html>

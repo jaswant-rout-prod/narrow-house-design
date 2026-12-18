@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrow House · 3D</title>
+<style>
+  :root{--ink:#1f2937;--panel:rgba(255,255,255,.92);--line:#e5e7eb;--muted:#6b7280;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#0e1622}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+
+  .panel{position:absolute;background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);
+         border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  /* title */
+  #title{top:16px;left:16px;padding:12px 16px;max-width:360px}
+  #title h1{margin:0 0 3px;font-size:16px;letter-spacing:-.01em}
+  #title p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+  /* controls */
+  #controls{top:16px;right:16px;padding:12px;width:216px}
+  #controls .grp{margin-bottom:12px}
+  #controls .grp:last-child{margin-bottom:0}
+  #controls .lab{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+  .btns{display:flex;gap:6px;flex-wrap:wrap}
+  button{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:8px;
+         cursor:pointer;color:#374151;transition:all .15s}
+  button:hover{border-color:#9ca3af;background:#f9fafb}
+  button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.35)}
+  .tog{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0}
+  .switch{position:relative;width:38px;height:22px;flex:0 0 auto}
+  .switch input{opacity:0;width:0;height:0}
+  .slide{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s;cursor:pointer}
+  .slide::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .switch input:checked + .slide{background:#1d4ed8}
+  .switch input:checked + .slide::before{transform:translateX(16px)}
+
+  /* legend */
+  #legend{bottom:16px;left:16px;padding:11px 14px;max-width:340px}
+  #legend .lab{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 7px}
+  .lg{display:flex;flex-wrap:wrap;gap:8px 14px}
+  .lg span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#374151}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+
+  /* hint */
+  #hint{bottom:16px;right:16px;padding:8px 12px;font-size:11px;color:var(--muted)}
+  #hint b{color:#374151}
+
+  /* 3D room labels */
+  .lbl{font:600 11px/1.1 "Segoe UI",sans-serif;color:#0f172a;background:rgba(255,255,255,.82);
+       border:1px solid rgba(0,0,0,.08);padding:2px 6px;border-radius:6px;white-space:nowrap;
+       pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.12);user-select:none}
+  .lbl.court{color:#b45309;background:rgba(255,251,235,.9)}
+  .lbl.garden{color:#166534;background:rgba(240,253,244,.9)}
+  .lbl.big{font-size:12.5px}
+  .lbl.dim{opacity:.75;font-weight:500}
+  body.nolabels .lbl{display:none}
+
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;
+           font-size:14px;background:#0e1622;z-index:5}
+  #err{max-width:420px;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="loading"><div id="err">Loading 3D model…</div></div>
+
+<div id="title" class="panel">
+  <h1>Narrow House — Courtyard Spine</h1>
+  <p>6 × 60 m tube plot. Ground + a smaller first floor: the front ~12.7 m is an open terrace over the veranda, foyer, living and a covered Courtyard 1. Set back 8 m from the road, with Courtyard 2 open to the sky. Interactive 3D massing model.</p>
+</div>
+
+<div id="controls" class="panel">
+  <div class="grp">
+    <p class="lab">Show</p>
+    <div class="btns" id="floorBtns">
+      <button data-view="all" class="on">Both floors</button>
+      <button data-view="ground">Ground</button>
+      <button data-view="upper">First floor</button>
+    </div>
+  </div>
+  <div class="grp">
+    <p class="lab">Options</p>
+    <div class="tog"><span>Roof &amp; lanterns</span>
+      <label class="switch"><input type="checkbox" id="tRoof"><span class="slide"></span></label></div>
+    <div class="tog"><span>Room labels</span>
+      <label class="switch"><input type="checkbox" id="tLabels" checked><span class="slide"></span></label></div>
+    <div class="tog"><span>Trees &amp; garden</span>
+      <label class="switch"><input type="checkbox" id="tGreen" checked><span class="slide"></span></label></div>
+    <div class="tog"><span>Slow spin</span>
+      <label class="switch"><input type="checkbox" id="tSpin"><span class="slide"></span></label></div>
+  </div>
+  <div class="grp">
+    <div class="btns"><button id="reset">Reset view</button></div>
+  </div>
+</div>
+
+<div id="legend" class="panel">
+  <p class="lab">Rooms &amp; spaces</p>
+  <div class="lg">
+    <span><i class="sw" style="background:#3b82f6"></i>Living / lounge</span>
+    <span><i class="sw" style="background:#2563eb"></i>Bedroom</span>
+    <span><i class="sw" style="background:#0d9488"></i>Kitchen / service</span>
+    <span><i class="sw" style="background:#6366f1"></i>Foyer / hall</span>
+    <span><i class="sw" style="background:#f59e0b"></i>Courtyard (open sky)</span>
+    <span><i class="sw" style="background:#4b6b57"></i>Veranda / balcony</span>
+    <span><i class="sw" style="background:#16a34a"></i>Garden</span>
+    <span><i class="sw" style="background:#4b453f"></i>West heat-wall</span>
+  </div>
+</div>
+
+<div id="hint" class="panel"><b>Drag</b> rotate · <b>Scroll</b> zoom · <b>Right-drag</b> pan</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const boot = () => {
+try {
+  run();
+  document.getElementById('loading').style.display = 'none';
+} catch (e) {
+  document.getElementById('err').innerHTML =
+    'Could not initialise WebGL / Three.js.<br><br><small>' + String(e.message || e) + '</small>';
+  console.error(e);
+}
+};
+
+function run() {
+  // ─────────────────────────── palette ───────────────────────────
+  const C = {
+    garden:0x2f9e44, veranda:0x557a63, foyer:0x6366f1, hall:0x6366f1,
+    living:0x3b82f6, lounge:0x3b82f6, bed:0x2563eb, master:0x2563eb,
+    kitchen:0x0d9488, bath:0x64748b, court:0xf7a83a, courtFloor:0xdcc9a0,
+    water:0x7fb8e6, slab:0xece7db, roof:0xb7b0a0, wallW:0x4b453f, wallE:0x877c70,
+    lantern:0xfff2cc, ground:0x8b8069, street:0x555b63, trunk:0x8a5a2b, leaf:0x57ae52,
+    rail:0xb45309, terrace:0x6aa84f, balcony:0x557a63,
+  };
+
+  // ─────────────────────────── geometry constants (metres) ───────
+  const IW = 6;                 // interior width (east–west)
+  const HALF = IW / 2;
+  const WWALL = 0.45, EWALL = 0.25;   // west heat-wall thicker; east thinner
+  const H = 3.0, SLAB = 0.3;          // storey height, slab thickness
+  const G_TOP = H;                    // ground ceiling
+  const U_FLR = H + SLAB;             // upper floor level (3.3)
+  const U_TOP = U_FLR + H;            // upper ceiling (6.3)
+  const ROOF_Y = U_TOP;               // roof underside
+  const INSET = 0.18;                 // room volume inset from walls
+
+  // spine: north (street/front) → south (rear). g = ground use, u = upper use.
+  const segs = [
+    { len:1.6, g:'veranda', u:'terrace', kind:'veranda',  gl:'Shaded Veranda',        ul:'Front Terrace' },
+    { len:3.2, g:'foyer',   u:'lobby',   kind:'stair',    gl:'Foyer · Pooja · Stair', ul:'Stair Lobby' },
+    { len:4.7, g:'living',  u:'terrace', kind:'room',     gl:'Formal Living',         ul:'Front Terrace' },
+    { len:3.2, g:'court',   u:'terrace', kind:'court', covered:true, gl:'Courtyard 1 (covered)', ul:'Front Terrace' },
+    { len:4.2, g:'dining',  u:'bed',     kind:'room',     gl:'Dining',                ul:'Bedroom 2' },
+    { len:3.7, g:'kitchen', u:'master',  kind:'room',     gl:'Kitchen + Utility',     ul:'Master Suite' },
+    { len:3.7, g:'court',   u:'void',    kind:'court',    gl:'Courtyard 2',           ul:'Void · Court 2' },
+    { len:4.2, g:'bed',     u:'lounge',  kind:'room',     gl:'Guest / Elder Bed',     ul:'Family Lounge' },
+    { len:1.6, g:'veranda', u:'terrace', kind:'veranda',  gl:'Rear Veranda',          ul:'Rear Terrace' },
+  ];
+  const colGround = { veranda:C.veranda, foyer:C.foyer, living:C.living, dining:C.living, kitchen:C.kitchen, bed:C.bed, court:C.court };
+  const colUpper  = { balcony:C.balcony, hall:C.hall, lobby:C.hall, master:C.master, bed:C.bed, lounge:C.lounge, terrace:C.terrace, void:C.court };
+
+  const FRONT_G = 8, REAR_G = 21.9;   // 8 m front yard (car + garden); plot = 60 m
+  let z = FRONT_G; const bStart = z;
+  segs.forEach(s => { s.z0 = z; s.z1 = z + s.len; s.zc = z + s.len/2; z += s.len; });
+  const bEnd = z, bLen = bEnd - bStart, bMid = (bStart + bEnd)/2;
+  const upStart = segs.find(s => s.z0 > bStart && s.u !== 'terrace' && s.u !== 'lobby').z0;   // first-floor rooms begin after the front terrace
+  const upLen = bEnd - upStart, upMid = (upStart + bEnd)/2;
+  const total = bEnd + REAR_G;
+
+  // ─────────────────────────── scene / renderer ──────────────────
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xaecbe8);
+  scene.fog = new THREE.Fog(0xaecbe8, 55, 140);
+
+  const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.1, 500);
+  const CAM0 = new THREE.Vector3(bLen*0.78, bLen*0.72, bStart - 10);
+  const TGT0 = new THREE.Vector3(0, 2.4, bMid);
+  camera.position.copy(CAM0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.getElementById('app').appendChild(renderer.domElement);
+
+  const labelRenderer = new CSS2DRenderer();
+  labelRenderer.setSize(innerWidth, innerHeight);
+  labelRenderer.domElement.style.position = 'absolute';
+  labelRenderer.domElement.style.top = '0';
+  labelRenderer.domElement.style.pointerEvents = 'none';
+  document.getElementById('app').appendChild(labelRenderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.copy(TGT0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 8;
+  controls.maxDistance = 130;
+  controls.maxPolarAngle = Math.PI * 0.492;   // never dip under the ground
+  controls.autoRotateSpeed = 0.6;
+  controls.update();
+
+  // ─────────────────────────── lighting ──────────────────────────
+  scene.add(new THREE.HemisphereLight(0xbfd6ff, 0x6b5a3e, 0.75));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.1);
+  sun.position.set(-38, 46, -14);             // high from the west (afternoon)
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera;
+  sc.left = -22; sc.right = 22; sc.top = 40; sc.bottom = -40; sc.near = 1; sc.far = 140;
+  sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+
+  // ─────────────────────────── groups ────────────────────────────
+  const gGround = new THREE.Group();   // ground rooms, walls, slab, court floors
+  const gUpper  = new THREE.Group();   // upper rooms, walls, slabs, rails
+  const gRoof   = new THREE.Group();   // roofs + lanterns
+  const gGreen  = new THREE.Group();   // gardens + trees
+  const gLand   = new THREE.Group();   // terrain, street, compass
+  scene.add(gGround, gUpper, gRoof, gGreen, gLand);
+  gRoof.visible = false;               // start as cutaway so interiors read
+
+  const labels = [];
+  const box = (grp, x,y,zc, w,h,d, color, o={}) => {
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness:o.rough ?? 0.92, metalness:o.metal ?? 0,
+      transparent:(o.opacity ?? 1) < 1, opacity:o.opacity ?? 1,
+      emissive:o.emissive ?? 0x000000, emissiveIntensity:o.emissiveIntensity ?? 0,
+      side: o.side ?? THREE.FrontSide,
+    });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+    m.position.set(x,y,zc);
+    m.castShadow = o.cast ?? true; m.receiveShadow = o.receive ?? true;
+    grp.add(m); return m;
+  };
+  const label = (grp, text, x,y,zc, cls='') => {
+    const el = document.createElement('div');
+    el.className = 'lbl ' + cls; el.textContent = text;
+    const o = new CSS2DObject(el); o.position.set(x,y,zc);
+    grp.add(o); labels.push(o); return o;
+  };
+  const tree = (grp, x, zc, s=1) => {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12*s,0.16*s,1.2*s,6),
+      new THREE.MeshStandardMaterial({color:C.trunk, roughness:1}));
+    trunk.position.y = 0.6*s; trunk.castShadow = true;
+    const foliage = new THREE.Mesh(new THREE.SphereGeometry(1.05*s, 10, 8),
+      new THREE.MeshStandardMaterial({color:C.leaf, roughness:1, flatShading:true}));
+    foliage.position.y = 1.9*s; foliage.castShadow = true;
+    g.add(trunk, foliage); g.position.set(x, 0, zc); grp.add(g); return g;
+  };
+
+  // ─────────────────────────── terrain & street ──────────────────
+  const PW = 13;                        // visual ground width
+  const terra = new THREE.Mesh(new THREE.PlaneGeometry(PW+18, total+30),
+    new THREE.MeshStandardMaterial({color:C.ground, roughness:1}));
+  terra.rotation.x = -Math.PI/2; terra.position.set(0, -0.05, total*0.5 - 2);
+  terra.receiveShadow = true; gLand.add(terra);
+
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(PW+18, 8),
+    new THREE.MeshStandardMaterial({color:C.street, roughness:1}));
+  street.rotation.x = -Math.PI/2; street.position.set(0, 0.0, -4);
+  street.receiveShadow = true; gLand.add(street);
+  label(gLand, 'STREET · NORTH ↑', 0, 0.4, -3.6, 'dim');
+
+  // compass arrow pointing north (−z)
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(0,0,-1), new THREE.Vector3(7.5,0.3,4), 4.5, 0xffffff, 1.4, 0.9);
+  gLand.add(arrow);
+  label(gLand, 'N', 7.5, 0.6, -1.0, 'dim');
+
+  // ─────────────────────────── gardens ───────────────────────────
+  const gardenMat = new THREE.MeshStandardMaterial({color:C.garden, roughness:1});
+  const frontGarden = new THREE.Mesh(new THREE.PlaneGeometry(IW+2, FRONT_G-0.3), gardenMat);
+  frontGarden.rotation.x = -Math.PI/2; frontGarden.position.set(0, 0.02, FRONT_G/2);
+  frontGarden.receiveShadow = true; gGreen.add(frontGarden);
+  label(gGreen, 'Front Yard · 8 m · parking + garden', 0, 0.35, FRONT_G*0.5, 'garden');
+  tree(gGreen, -2.0, 2.0, 0.85); tree(gGreen, 2.1, 2.6, 0.8);
+
+  const rearGarden = new THREE.Mesh(new THREE.PlaneGeometry(IW+2, REAR_G), gardenMat);
+  rearGarden.rotation.x = -Math.PI/2; rearGarden.position.set(0, 0.02, bEnd + REAR_G/2);
+  rearGarden.receiveShadow = true; gGreen.add(rearGarden);
+  label(gGreen, 'Rear Garden  ·  ~22 m  ·  cool source', 0, 0.4, bEnd + REAR_G*0.42, 'garden big');
+  tree(gGreen, -1.9, bEnd+4, 1.25); tree(gGreen, 2.0, bEnd+7, 1.5);
+  tree(gGreen, 0.2, bEnd+11, 1.15); tree(gGreen, -1.6, bEnd+14, 1.35);
+
+  // ─────────────────────────── party walls (per floor) ───────────
+  const wallPiece = (grp, side, yBase, z0 = bStart, h = H) => {
+    const thick = side < 0 ? WWALL : EWALL;
+    const cx = side < 0 ? -(HALF + thick/2) : (HALF + thick/2);
+    box(grp, cx, yBase + h/2, (z0 + bEnd)/2, thick, h, bEnd - z0, side < 0 ? C.wallW : C.wallE, { rough:1 });
+  };
+  wallPiece(gGround, -1, 0);  wallPiece(gGround, +1, 0);
+  wallPiece(gUpper,  -1, U_FLR, upStart); wallPiece(gUpper, +1, U_FLR, upStart);
+  // 1 m parapets along both sides of the front terrace
+  [-1, 1].forEach(side => box(gUpper, side * (HALF + 0.15), U_FLR + 0.5, (bStart + upStart)/2, 0.3, 1.0, upStart - bStart,
+    side < 0 ? C.wallW : C.wallE, { rough:1 }));
+  label(gGround, 'WEST HEAT-WALL', -(HALF+WWALL), H*0.62, bStart + 2.0, 'dim');
+
+  // base floor slab under the whole building
+  box(gGround, 0, -0.15, bMid, IW + (WWALL+EWALL), 0.3, bLen, C.slab, { rough:1 });
+
+  // ─────────────────────────── the spine ─────────────────────────
+  const rail = (grp, x, y, zc, w, d) => {   // simple guard rail (posts + top rail)
+    box(grp, x, y+0.5, zc, w, 0.06, d, C.rail, { cast:false });
+    box(grp, x, y+0.5, zc, Math.max(w,0.06), 1.0, Math.max(d,0.06), C.rail, { opacity:0.0, cast:false, receive:false });
+  };
+
+  segs.forEach(s => {
+    const roomW = IW - INSET*2;
+
+    // ---------- GROUND ----------
+    if (s.kind === 'court') {
+      // open shaft: paved court floor + tree + water; no room volume, no slab, no roof
+      box(gGround, 0, 0.05, s.zc, IW-0.2, 0.12, s.len-0.2, C.courtFloor, { rough:1 });
+      if (!s.covered) tree(gGround, -1.3, s.zc - s.len*0.18, 0.7);   // no tree under the terrace slab
+      const water = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.08, 20),
+        new THREE.MeshStandardMaterial({color:C.water, roughness:0.25, metalness:0.1, transparent:true, opacity:0.85}));
+      water.scale.set(1.0, 1, 0.55); water.position.set(1.4, 0.12, s.zc + s.len*0.16);
+      water.receiveShadow = true; gGround.add(water);
+      label(gGround, s.gl, 0, 1.3, s.zc, 'court big');
+    } else {
+      const c = colGround[s.g] ?? 0x94a3b8;
+      const op = (s.kind === 'veranda') ? 0.32 : 0.5;
+      box(gGround, 0, G_TOP/2, s.zc, roomW, G_TOP-0.1, s.len-0.12, c, { opacity:op, rough:0.85, cast:false });
+      label(gGround, s.gl, 0, G_TOP*0.66, s.zc);
+      if (s.kind === 'veranda') {   // veranda columns to the garden side
+        const zf = (s.z0 < bMid) ? s.z0+0.2 : s.z1-0.2;
+        box(gGround, -HALF+0.4, G_TOP/2, zf, 0.28, G_TOP, 0.28, C.slab, { rough:1 });
+        box(gGround,  HALF-0.4, G_TOP/2, zf, 0.28, G_TOP, 0.28, C.slab, { rough:1 });
+      }
+      if (s.kind === 'stair') {     // a little dog-leg stair block
+        for (let i=0;i<8;i++)
+          box(gGround, -1.2, 0.19*(i+1), s.z0+0.5+i*0.26, 2.2, 0.18, 0.26, C.rail, { rough:0.9 });
+        label(gGround, '↑ up', -1.2, 2.2, s.z0+1.2, 'dim');
+      }
+    }
+
+    // ---------- UPPER floor slab (skip courts) ----------
+    if (s.kind !== 'court' || s.covered)
+      box(gUpper, 0, U_FLR - SLAB/2, s.zc, IW, SLAB, s.len, C.slab, { rough:1 });
+
+    // ---------- UPPER volume ----------
+    if (s.kind === 'court' && !s.covered) {
+      // side walkway along the west wall links the bedrooms to the family lounge; the rest stays open to the sky
+      const WALK = 1.2;
+      box(gUpper, -HALF + WALK/2, U_FLR - SLAB/2, s.zc, WALK, SLAB, s.len, C.slab, { rough:1 });
+      rail(gUpper, -HALF + WALK + 0.03, U_FLR, s.zc, 0.06, s.len-0.1);
+      label(gUpper, 'Side walkway · 1.2 m', -HALF + WALK/2, U_FLR+0.5, s.zc, 'dim');
+      // void: guard rails on the two room-facing edges (beside the walkway)
+      rail(gUpper, WALK/2, U_FLR, s.z0+0.05, IW-WALK-0.4, 0.06);
+      rail(gUpper, WALK/2, U_FLR, s.z1-0.05, IW-WALK-0.4, 0.06);
+      label(gUpper, s.ul, WALK/2, U_FLR+0.9, s.zc, 'court');
+    } else if (s.u === 'balcony' || s.u === 'terrace') {
+      // open upper deck: rail on the garden-facing edge + label
+      if (s.z0 === bStart) rail(gUpper, 0, U_FLR, s.z0+0.05, IW-0.4, 0.06);
+      if (s.z1 === bEnd)   rail(gUpper, 0, U_FLR, s.z1-0.05, IW-0.4, 0.06);
+      box(gUpper, -HALF+0.35, U_FLR+0.03, s.zc, 0.06, 0.06, s.len-0.3, C.rail, { cast:false });
+      box(gUpper,  HALF-0.35, U_FLR+0.03, s.zc, 0.06, 0.06, s.len-0.3, C.rail, { cast:false });
+      label(gUpper, s.ul, 0, U_FLR+0.6, s.zc, 'dim');
+    } else if (s.u === 'lobby') {
+      // covered stair head on the west half (over the stair); east half is terrace
+      box(gUpper, -HALF/2, U_FLR + H/2, s.zc, HALF, H-0.1, s.len-0.12, colUpper.lobby, { opacity:0.5, rough:0.85, cast:false });
+      box(gRoof, -HALF/2, ROOF_Y + 0.15, s.zc, HALF + WWALL, 0.3, s.len, C.roof, { rough:1 });
+      label(gUpper, s.ul, -HALF/2, U_FLR + H*0.66, s.zc);
+      label(gUpper, 'Front Terrace', HALF/2, U_FLR + 0.6, s.zc, 'dim');
+    } else {
+      const c = colUpper[s.u] ?? 0x94a3b8;
+      box(gUpper, 0, U_FLR + H/2, s.zc, roomW, H-0.1, s.len-0.12, c, { opacity:0.5, rough:0.85, cast:false });
+      label(gUpper, s.ul, 0, U_FLR + H*0.66, s.zc);
+    }
+
+    // ---------- ROOF ----------
+    if (s.kind !== 'court' && s.u !== 'balcony' && s.u !== 'terrace' && s.u !== 'lobby') {
+      box(gRoof, 0, ROOF_Y + 0.15, s.zc, IW + (WWALL+EWALL)*0.5, 0.3, s.len, C.roof, { rough:1 });
+    }
+    if (s.kind === 'court' && !s.covered) {   // vented roof lantern floating above the shaft
+      box(gRoof, 0, ROOF_Y + 1.0, s.zc, IW-1.4, 1.1, s.len-0.9, C.lantern,
+        { rough:0.5, emissive:0xffe9a8, emissiveIntensity:0.35, opacity:0.92 });
+      box(gRoof, 0, ROOF_Y + 1.7, s.zc, IW-0.8, 0.25, s.len-0.4, C.roof, { rough:1 });
+    }
+  });
+
+  // roof over the rear-veranda / terrace strip stays open (terrace) — nothing to add.
+  // thin parapet around the whole roof
+  box(gRoof, -(HALF+0.2), ROOF_Y+0.55, upMid, 0.12, 0.5, upLen, C.roof, { rough:1 });
+  box(gRoof,  (HALF+0.2), ROOF_Y+0.55, upMid, 0.12, 0.5, upLen, C.roof, { rough:1 });
+
+  // ─────────────────────────── UI wiring ─────────────────────────
+  // CSS2DRenderer only honours a label's OWN .visible (not its parent group's), so mirror each
+  // label's visibility to the group it lives in whenever a toggle changes what's shown.
+  const syncLabels = () => labels.forEach(o => { o.visible = o.parent ? o.parent.visible : true; });
+
+  const setView = (v) => {
+    gGround.visible = (v !== 'upper');
+    gUpper.visible  = (v !== 'ground');
+    document.querySelectorAll('#floorBtns button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    syncLabels();
+  };
+  document.querySelectorAll('#floorBtns button').forEach(b =>
+    b.addEventListener('click', () => setView(b.dataset.view)));
+
+  document.getElementById('tRoof').addEventListener('change', e => { gRoof.visible = e.target.checked; syncLabels(); });
+  document.getElementById('tGreen').addEventListener('change', e => { gGreen.visible = e.target.checked; syncLabels(); });
+  document.getElementById('tSpin').addEventListener('change', e => { controls.autoRotate = e.target.checked; });
+  document.getElementById('tLabels').addEventListener('change', e => {
+    document.body.classList.toggle('nolabels', !e.target.checked);
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    camera.position.copy(CAM0); controls.target.copy(TGT0); controls.update();
+  });
+
+  syncLabels();   // establish the initial label/group visibility match
+
+  // ─────────────────────────── loop ──────────────────────────────
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    labelRenderer.setSize(innerWidth, innerHeight);
+  });
+
+  (function animate(){
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+  })();
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narrow House · 10 × 60 m</title>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#6b7280; --line:#d1d5db; --bg:#f8f7f4; --card:#ffffff;
+    --living:#3b82f6; --bed:#2563eb; --kit:#0d9488; --court:#f59e0b; --garden:#16a34a;
+    --veranda:#4b6b57; --foyer:#6366f1; --void:#fef3c7; --wall:#57534e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+  header h1{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}
+  header .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px}
+  .chip b{color:var(--ink)}
+  h2.section{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+             margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:13px;height:13px;border-radius:3px;display:inline-block}
+  .plans{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  .floor{flex:1;min-width:300px}
+  .floor h3{margin:0 0 4px;font-size:16px}
+  .floor .fnote{color:var(--muted);font-size:12px;margin-bottom:10px;min-height:32px}
+  .frame{display:flex;border:1px solid #333;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .westwall{flex:0 0 24px;background:repeating-linear-gradient(45deg,#57534e,#57534e 4px,#44403c 4px,#44403c 8px)}
+  .eaststrip{flex:0 0 34px;background:var(--garden);opacity:.85;position:relative}
+  .spine{flex:1;display:flex;flex-direction:column;font-size:11.5px}
+  .cell{border-bottom:1px dashed #9ca3af;color:#fff;padding:11px 9px;text-align:center;line-height:1.3}
+  .cell .dim{display:block;font-size:9.5px;opacity:.85;margin-top:2px}
+  .street{background:#555;color:#e5e7eb;text-align:center;padding:5px;font-weight:600;font-size:11px}
+  .street.south{background:#333}
+  .garden{background:var(--garden)} .veranda{background:var(--veranda)} .court{background:var(--court);color:#1a1a1a;font-weight:600}
+  .living{background:var(--living)} .bed{background:var(--bed)} .kit{background:var(--kit)} .foyer{background:var(--foyer)}
+  .void{background:var(--void);color:#92400e;font-weight:600;background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(245,158,11,.25) 6px,rgba(245,158,11,.25) 8px)}
+  .vlbl{writing-mode:vertical-rl;text-orientation:mixed;font-size:8.5px;color:#fff;height:100%;display:flex;align-items:center;justify-content:center;padding:4px 0;text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h4{margin:0 0 6px;font-size:14px}
+  .card p{margin:0;font-size:12.5px;color:#374151}
+  .card .ico{font-size:20px}
+  table.prog{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.prog th,table.prog td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line)}
+  table.prog th{background:#f3f4f6;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  table.prog tr:last-child td{border-bottom:none}
+  .airnote{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#065f46;margin-top:14px}
+  footer{margin-top:40px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padding-top:14px}
+  @media print{body{background:#fff}.card,table.prog{box-shadow:none}.frame{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Narrow House — Courtyard Spine</h1>
+    <div class="sub">A 10 × 60 m plot in India · hot climate, SW-monsoon</div>
+    <div class="meta">
+      <span class="chip"><b>Plot</b> 10 × 60 m (600 m²)</span>
+      <span class="chip"><b>Building width</b> 6 m (single-room-wide)</span>
+      <span class="chip"><b>Front</b> North / street</span>
+      <span class="chip"><b>Floors</b> Ground + First</span>
+      <span class="chip"><b>Bedrooms</b> 3 (1 ground + 2 upper)</span>
+      <span class="chip"><b>Front yard</b> 8 m</span>
+      <span class="chip"><b>Garden</b> ~22 m rear</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--living)"></i>Living / dining</span>
+    <span><i class="sw" style="background:var(--bed)"></i>Bedroom</span>
+    <span><i class="sw" style="background:var(--kit)"></i>Kitchen / service</span>
+    <span><i class="sw" style="background:var(--court)"></i>Courtyard (open to sky)</span>
+    <span><i class="sw" style="background:var(--void);border:1px solid #f59e0b"></i>Void (double-height)</span>
+    <span><i class="sw" style="background:var(--garden)"></i>Garden / green</span>
+    <span><i class="sw" style="background:var(--veranda)"></i>Veranda</span>
+    <span><i class="sw" style="background:var(--wall)"></i>West heat-wall</span>
+  </div>
+
+  <h2 class="section">Floor Plans &nbsp;·&nbsp; North (street) at top ↑ &nbsp;·&nbsp; SW breeze flows garden → courts → street</h2>
+
+  <div class="plans">
+
+    <!-- GROUND FLOOR -->
+    <div class="floor">
+      <h3>Ground Floor</h3>
+      <div class="fnote">Public living, kitchen, pooja and the ground-floor elder/guest bedroom, threaded by two courts.</div>
+      <div class="frame">
+        <div class="westwall"><div class="vlbl">WEST HEAT-WALL · 1.5 m shaded setback</div></div>
+        <div class="spine">
+          <div class="street">STREET · NORTH ↑ &nbsp;(6 m)</div>
+          <div class="cell garden" style="padding:30px 9px">Front yard <span class="dim">car parking + garden · 8 m</span></div>
+          <div class="cell veranda">Shaded entry veranda <span class="dim">6 × 1.5</span></div>
+          <div class="cell foyer">Foyer · Pooja nook (NE) <span class="dim">6 × 2</span></div>
+          <div class="cell living" style="padding:18px 9px">Formal living <span class="dim">6 × 5</span></div>
+          <div class="cell court" style="padding:13px 9px">◇ COURTYARD 1 <span class="dim">6 × 3 · covered by the terrace above</span></div>
+          <div class="cell living" style="padding:15px 9px">Dining <span class="dim">6 × 4</span></div>
+          <div class="cell kit" style="padding:14px 9px">Kitchen + utility <span class="dim">6 × 3.5</span></div>
+          <div class="cell court" style="padding:15px 9px">◇ COURTYARD 2 <span class="dim">6 × 4 · stair + stack-vent</span></div>
+          <div class="cell bed" style="padding:18px 9px">Elder / guest bedroom <span class="dim">6 × 4 + attached bath</span></div>
+          <div class="cell veranda">Rear veranda <span class="dim">6 × 2 · breeze intake</span></div>
+          <div class="cell garden" style="padding:30px 9px">REAR GARDEN <span class="dim">~22 m · shade trees · cool source</span></div>
+          <div class="street south">SOUTH ↓</div>
+        </div>
+        <div class="eaststrip"><div class="vlbl">EAST LIGHT &amp; AIR STRIP · ~2 m</div></div>
+      </div>
+    </div>
+
+    <!-- UPPER FLOOR -->
+    <div class="floor">
+      <h3>First Floor</h3>
+      <div class="fnote">Smaller first floor: the front ~12.7 m is an open terrace (over a covered Courtyard 1); Bedroom 2 and the master suite sit over the middle, a family lounge to the garden. Court 2 stays open below as a double-height stack-vent.</div>
+      <div class="frame">
+        <div class="westwall"><div class="vlbl">WEST HEAT-WALL · wardrobes + baths buffer</div></div>
+        <div class="spine">
+          <div class="street">STREET · NORTH ↑ &nbsp;(6 m)</div>
+          <div class="cell garden" style="padding:30px 9px;opacity:.55">Front yard below <span class="dim">8 m</span></div>
+          <div class="cell garden" style="padding:80px 9px;opacity:.8">FRONT TERRACE <span class="dim">~12.7 m · open · over veranda, foyer, living &amp; covered Court 1 · covered stair lobby</span></div>
+          <div class="cell bed" style="padding:15px 9px">Bedroom 2 <span class="dim">6 × 4</span></div>
+          <div class="cell kit" style="padding:9px 9px">Shared bath + dress <span class="dim">6 × 2 · on west</span></div>
+          <div class="cell bed" style="padding:15px 9px">MASTER SUITE <span class="dim">6 × 4 · attached bath</span></div>
+          <div class="cell void" style="padding:17px 9px">VOID — Court 2 open below <span class="dim">~1.2 m side walkway on west (bedrooms ↔ lounge) · stack-vent</span></div>
+          <div class="cell living" style="padding:18px 9px">Family lounge / study <span class="dim">6 × 4 · flexible</span></div>
+          <div class="cell veranda" style="padding:14px 9px">Rear terrace <span class="dim">over garden ↓</span></div>
+          <div class="cell garden" style="padding:30px 9px;opacity:.55">Open to garden below</div>
+          <div class="street south">SOUTH ↓</div>
+        </div>
+        <div class="eaststrip"><div class="vlbl">EAST LIGHT &amp; AIR STRIP · ~2 m</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="airnote">
+    <b>Airflow path:</b> cool air is drawn from the shaded south garden → rear veranda → Courtyard 2 → kitchen &amp; dining → Courtyard 1 → living → out the front garden. Courtyard 2 is double-height and capped with a vented roof lantern, so hot air rises and escapes continuously (stack effect) even on still days.
+  </div>
+
+  <h2 class="section">Passive-cooling strategy for a hot climate</h2>
+  <div class="cards">
+    <div class="card"><div class="ico">🧱</div><h4>West heat-wall</h4><p>Thick, near-solid masonry on the west boundary with deep shade and jaali screens takes the brutal afternoon sun so rooms never do.</p></div>
+    <div class="card"><div class="ico">🌀</div><h4>Two courtyards</h4><p>Courtyard 2 is open to the sky; Courtyard 1 is covered by the front terrace but still opens to living and dining. Together they split the deep plan and keep a south-to-north breeze moving.</p></div>
+    <div class="card"><div class="ico">🌿</div><h4>East light strip</h4><p>A slim green slot down the east edge gives soft morning light and a second cross-vent path beside the courts.</p></div>
+    <div class="card"><div class="ico">🍃</div><h4>Garden as cool source</h4><p>The ~22 m shaded rear garden sits windward of the SW monsoon — its cooled, humidified air feeds the whole house.</p></div>
+    <div class="card"><div class="ico">🏠</div><h4>Roof lanterns</h4><p>A vented monitor over Courtyard 2 exhausts hot air by stack effect; the flat roof stays clear and solar-ready.</p></div>
+    <div class="card"><div class="ico">☂️</div><h4>Deep verandas + chajjas</h4><p>Shaded front and rear verandas and generous overhangs keep sun off every opening and let rain-time ventilation continue.</p></div>
+  </div>
+
+  <h2 class="section">Program summary</h2>
+  <table class="prog">
+    <tr><th>Level</th><th>Spaces</th><th>Notes</th></tr>
+    <tr><td>Ground</td><td>Entry garden, veranda, foyer + pooja, living, dining, kitchen + utility, elder/guest bedroom, 2 courtyards, rear veranda, garden</td><td>Step-free living for elders; public life around the courts</td></tr>
+    <tr><td>First</td><td>Front terrace (~12.7 m, over covered Court 1) + covered stair lobby, Bedroom 2, master suite, shared bath, family lounge / study, rear terrace</td><td>2 bedrooms; big open terrace at the front</td></tr>
+    <tr><td>Roof</td><td>Plain flat roof (no rooftop use), court lanterns</td><td>Flat &amp; unobstructed — solar + rainwater ready</td></tr>
+  </table>
+
+  <footer>
+    Schematic design concept · dimensions approximate · not to scale for construction. Building set back 8 m from the road (front yard for a car + garden). Side setbacks assume ~1.5 m west + ~2 m east within the 10 m width; adjust to local building bylaws. Building to the west boundary needs a party-wall / municipal approval.
+  </footer>
+
+</div>
+</body>
+</html>
